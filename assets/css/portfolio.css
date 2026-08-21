@@ -115,16 +115,15 @@ html {
    off to one side, and a fine dot grid for texture. */
 #banner {
 	background-color: var(--ink);
-	background-image:
-		radial-gradient(circle at 78% 18%, rgba(213, 35, 73, 0.42) 0%, rgba(213, 35, 73, 0) 55%),
-		radial-gradient(circle at 12% 88%, rgba(213, 35, 73, 0.16) 0%, rgba(213, 35, 73, 0) 50%),
-		linear-gradient(160deg, #2c2728 0%, #1c1819 100%);
 	padding: 6em 0;
 	text-align: center;
 	margin: 0;
 	overflow: hidden;
 }
 
+/* Photo layer: blurred and slightly scaled up, so it reads as depth and
+   colour instead of a legible illustration competing with the headline.
+   The scale hides the soft edges the blur would otherwise leave. */
 #banner:before {
 	content: '';
 	position: absolute;
@@ -132,10 +131,29 @@ html {
 	right: 0;
 	bottom: 0;
 	left: 0;
-	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-	background-size: 22px 22px;
-	-webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-	mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
+	background-image: url("../../images/pic01.jpg");
+	background-position: center center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	filter: blur(6px) saturate(0.9);
+	transform: scale(1.07);
+}
+
+/* Darkening + brand tint over the photo. */
+#banner:after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background-image:
+		radial-gradient(circle at 78% 20%, rgba(213, 35, 73, 0.3) 0%, rgba(213, 35, 73, 0) 58%),
+		linear-gradient(160deg, rgba(22, 19, 20, 0.9) 0%, rgba(28, 24, 25, 0.86) 45%, rgba(122, 18, 43, 0.82) 100%);
+}
+
+#banner .container {
+	z-index: 1;
 }
 
 #banner .container {
