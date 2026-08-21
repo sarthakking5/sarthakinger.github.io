@@ -1,0 +1,1036 @@
+/*
+	Portfolio refinement layer — loaded after main.css
+	Keeps the Dopetrope palette (#d52349 / #252122 / #827a7c) and
+	rebuilds structure, spacing and iconography on top of it.
+*/
+
+:root {
+	--crimson: #d52349;
+	--crimson-dark: #b81a3c;
+	--crimson-tint: rgba(213, 35, 73, 0.08);
+	--ink: #252122;
+	--ink-soft: #3a3436;
+	--grey: #827a7c;
+	--text: #5d5d5d;
+	--line: #e6e3e4;
+	--surface: #ffffff;
+	--surface-alt: #f7f7f7;
+	--radius: 10px;
+	--radius-lg: 14px;
+	--shadow-sm: 0 1px 2px rgba(37, 33, 34, 0.06), 0 2px 8px rgba(37, 33, 34, 0.05);
+	--shadow-md: 0 4px 12px rgba(37, 33, 34, 0.08), 0 12px 28px rgba(37, 33, 34, 0.08);
+	--shadow-lg: 0 10px 20px rgba(37, 33, 34, 0.10), 0 24px 48px rgba(37, 33, 34, 0.12);
+}
+
+/* The template ships CSS that points at bg01/bg02 images this repo
+   doesn't have, which left the page with flat broken backdrops. */
+body {
+	background: var(--ink);
+	background-image: none;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* ------------------------------------------------------------------
+   Header + nav
+   ------------------------------------------------------------------ */
+
+#header {
+	padding: 1.4em 0 1.25em 0;
+	border-bottom: solid 1px var(--line);
+	box-shadow: 0 1px 3px rgba(37, 33, 34, 0.04);
+	text-align: center;
+}
+
+#header h1 {
+	font-size: 1.45em;
+	letter-spacing: -0.02em;
+}
+
+#header h1 a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	color: var(--ink);
+	text-decoration: none;
+	border: 0;
+}
+
+#header h1 .monogram {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.7em;
+	height: 1.7em;
+	border-radius: var(--radius);
+	background: linear-gradient(150deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+	color: #fff;
+	font-size: 0.62em;
+	font-weight: 900;
+	letter-spacing: 0.02em;
+	box-shadow: 0 4px 10px rgba(213, 35, 73, 0.3);
+}
+
+#nav {
+	margin: 0.9em 0 0 0;
+}
+
+#nav > ul > li {
+	font-style: normal;
+	margin: 0 0.15em;
+}
+
+#nav > ul > li > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: 0.9em;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	padding: 0.55em 1.1em;
+	transition: background-color .2s ease, color .2s ease;
+}
+
+#nav > ul > li > a:before {
+	font-size: 0.95em;
+	opacity: 0.6;
+}
+
+#nav > ul > li.current > a {
+	background: var(--crimson);
+	box-shadow: 0 3px 10px rgba(213, 35, 73, 0.28);
+}
+
+#nav > ul > li.current > a:before {
+	opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+   Banner
+   ------------------------------------------------------------------ */
+
+/* A built hero rather than a photo backdrop: ink base, a crimson glow
+   off to one side, and a fine dot grid for texture. */
+#banner {
+	background-color: var(--ink);
+	background-image:
+		radial-gradient(circle at 78% 18%, rgba(213, 35, 73, 0.42) 0%, rgba(213, 35, 73, 0) 55%),
+		radial-gradient(circle at 12% 88%, rgba(213, 35, 73, 0.16) 0%, rgba(213, 35, 73, 0) 50%),
+		linear-gradient(160deg, #2c2728 0%, #1c1819 100%);
+	padding: 6em 0;
+	text-align: center;
+	margin: 0;
+	overflow: hidden;
+}
+
+#banner:before {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+	background-size: 22px 22px;
+	-webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
+	mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
+}
+
+#banner .container {
+	position: relative;
+}
+
+#banner header {
+	display: block;
+	background: none;
+	padding: 0 1.5em;
+	max-width: 40em;
+	margin: 0 auto;
+}
+
+#banner header h2 {
+	font-size: 3em;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+	margin: 0 0 0.5em 0;
+}
+
+#banner header p {
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 1.2em;
+	line-height: 1.6;
+	margin: 0 auto;
+}
+
+#banner header ul.actions {
+	margin: 2em 0 0 0;
+}
+
+#banner .button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	font-size: 1em;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+#banner .button.ghost {
+	background: rgba(255, 255, 255, 0.1);
+	border: solid 1px rgba(255, 255, 255, 0.35);
+}
+
+#banner .button.ghost:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/* ------------------------------------------------------------------
+   Section rhythm + headings
+   ------------------------------------------------------------------ */
+
+/* Sections alternate white / tinted so each block reads as its own band. */
+#intro {
+	padding: 3.5em 0;
+	background: var(--surface);
+	text-align: center;
+}
+
+/* Flows 3 -> 2 -> 1 on its own, instead of the template's 3 -> 1 jump
+   that left tablet-width cards stretched and half empty. */
+.services {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 1.5em;
+}
+
+header.major {
+	border-top: 0;
+	top: 0;
+	margin: 0 0 2em 0;
+	text-align: center;
+}
+
+header.major h2 {
+	display: block;
+	position: static;
+	background: none !important;
+	padding: 0;
+	font-size: 2.1em;
+	letter-spacing: -0.02em;
+	color: var(--ink);
+}
+
+header.major h2:after {
+	content: '';
+	display: block;
+	width: 2.5rem;
+	height: 3px;
+	margin: 0.5em auto 0 auto;
+	border-radius: 3px;
+	background: var(--crimson);
+}
+
+header.major p {
+	font-style: normal;
+	margin: 0.75em auto 0 auto;
+	max-width: 40em;
+	color: var(--grey);
+	font-size: 1em;
+}
+
+.section-eyebrow {
+	display: block;
+	margin-bottom: 0.6em;
+	color: var(--crimson);
+	font-size: 0.8em;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+   Iconography — replaces the template's pennant-shaped badges
+   ------------------------------------------------------------------ */
+
+.icon.featured {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.4em;
+	height: 3.4em;
+	padding: 0;
+	margin: 0 0 1em 0;
+	border-radius: 18px;
+	background: linear-gradient(150deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+	box-shadow: 0 8px 20px rgba(213, 35, 73, 0.26);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.icon.featured:before {
+	font-size: 1.45em;
+	line-height: 1;
+}
+
+/* Kill the triangular tail the template drew under each badge. */
+.icon.featured:after {
+	display: none;
+}
+
+.icon.featured.alt {
+	background: linear-gradient(150deg, var(--ink-soft) 0%, var(--ink) 100%);
+	box-shadow: 0 8px 20px rgba(37, 33, 34, 0.26);
+}
+
+.icon.featured.alt2 {
+	background: linear-gradient(150deg, #948c8e 0%, var(--grey) 100%);
+	box-shadow: 0 8px 20px rgba(130, 122, 124, 0.3);
+}
+
+/* ------------------------------------------------------------------
+   Intro — what I do
+   ------------------------------------------------------------------ */
+
+#intro .service {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	margin: 0;
+	padding: 1.9em 1.6em;
+	background: var(--surface);
+	border: solid 1px var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+#intro .service:hover {
+	transform: translateY(-4px);
+	border-color: rgba(213, 35, 73, 0.28);
+	box-shadow: var(--shadow-md);
+}
+
+#intro .service:hover .icon.featured {
+	transform: translateY(-2px) scale(1.04);
+}
+
+#intro .service header {
+	margin: 0 0 0.5em 0;
+}
+
+#intro .service h2 {
+	font-size: 1.35em;
+	letter-spacing: -0.01em;
+}
+
+#intro .service p {
+	color: var(--text);
+	font-size: 0.95em;
+	line-height: 1.7;
+}
+
+#intro .service ul.tags {
+	margin: 1.2em 0 0 0;
+}
+
+/* Skill / tech chips */
+ul.tags {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.45em;
+	padding: 0;
+	margin: 0;
+}
+
+ul.tags li {
+	padding: 0.3em 0.85em;
+	border-radius: 100px;
+	background: var(--surface-alt);
+	border: solid 1px var(--line);
+	color: var(--grey);
+	font-size: 0.78em;
+	line-height: 1.7;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Education
+   ------------------------------------------------------------------ */
+
+#education {
+	padding: 3.5em 0;
+	background: var(--surface-alt);
+	border-top: solid 1px var(--line);
+	border-bottom: solid 1px var(--line);
+}
+
+#education .container.split {
+	display: block;
+}
+
+.timeline {
+	position: relative;
+	max-width: 42em;
+	margin: 0 auto;
+	padding: 0 0 0 3.25em;
+	list-style: none;
+}
+
+.timeline > li:not(:last-child):after {
+	content: '';
+	position: absolute;
+	left: -2.16em;
+	top: 3.35em;
+	bottom: -0.9em;
+	width: 2px;
+	background: rgba(213, 35, 73, 0.28);
+}
+
+.timeline > li {
+	position: relative;
+	padding: 0 0 1.35em 0;
+}
+
+.timeline > li:last-child {
+	padding-bottom: 0;
+}
+
+.timeline > li:before {
+	content: "\f19d"; /* graduation-cap */
+	font-family: "Font Awesome 5 Free";
+	font-weight: 900;
+	position: absolute;
+	left: -3.25em;
+	top: 0.9em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25em;
+	height: 2.25em;
+	border-radius: 50%;
+	background: var(--crimson);
+	color: #fff;
+	font-size: 0.95em;
+	box-shadow: 0 0 0 5px var(--surface-alt), 0 4px 10px rgba(213, 35, 73, 0.28);
+}
+
+.timeline .entry {
+	background: var(--surface);
+	border: solid 1px var(--line);
+	border-radius: var(--radius);
+	padding: 1.4em 1.6em;
+	box-shadow: var(--shadow-sm);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.timeline .entry:hover {
+	transform: translateX(3px);
+	box-shadow: var(--shadow-md);
+}
+
+.timeline h3 {
+	margin: 0 0 0.15em 0;
+	font-size: 1.15em;
+	line-height: 1.45;
+	color: var(--ink);
+}
+
+.timeline .institution {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+	color: var(--text);
+	font-size: 0.95em;
+}
+
+.timeline .institution:before {
+	content: "\f19c"; /* university */
+	font-family: "Font Awesome 5 Free";
+	font-weight: 900;
+	color: var(--grey);
+	font-size: 0.9em;
+}
+
+.timeline .period {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	margin: 0.85em 0 0 0;
+	padding: 0.25em 0.8em;
+	border-radius: 100px;
+	background: var(--crimson-tint);
+	color: var(--crimson);
+	font-size: 0.8em;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+}
+
+.timeline .period:before {
+	content: "\f133"; /* calendar-alt */
+	font-family: "Font Awesome 5 Free";
+	font-weight: 400;
+}
+
+/* ------------------------------------------------------------------
+   Portfolio — tabs + project cards
+   ------------------------------------------------------------------ */
+
+#main {
+	background: var(--surface);
+	background-image: none;
+	padding: 3.5em 0;
+}
+
+.section-head {
+	display: block;
+	margin: 0 0 2em 0;
+}
+
+.section-head header.major {
+	margin: 0 0 1.5em 0;
+}
+
+#main:before {
+	display: none;
+}
+
+.tab-bar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5em;
+	margin: 0 auto;
+	padding: 0.4em;
+	list-style: none;
+	background: var(--surface);
+	border: solid 1px var(--line);
+	border-radius: 100px;
+	box-shadow: var(--shadow-sm);
+	width: fit-content;
+}
+
+.tab-bar li {
+	padding: 0;
+	margin: 0;
+}
+
+.tab-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55em;
+	padding: 0.6em 1.5em;
+	border-radius: 100px;
+	background: transparent;
+	color: var(--grey) !important;
+	font-size: 0.95em;
+	font-weight: 400;
+	cursor: pointer;
+	transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.tab-btn:before {
+	font-size: 0.95em;
+	opacity: 0.7;
+}
+
+.tab-btn:hover {
+	background: var(--crimson-tint);
+	color: var(--crimson) !important;
+}
+
+.tab-btn.active,
+.tab-btn.active:hover {
+	background: var(--crimson);
+	color: #fff !important;
+	font-weight: 700;
+	box-shadow: 0 4px 12px rgba(213, 35, 73, 0.28);
+}
+
+.tab-btn.active:before {
+	opacity: 1;
+}
+
+.tab-content {
+	display: none;
+}
+
+.tab-content.active {
+	display: block;
+}
+
+/* Project card */
+.projects {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+	gap: 1.75em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.projects > li {
+	padding: 0;
+	margin: 0;
+}
+
+.project {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	padding: 0;
+	background: var(--surface);
+	border: solid 1px var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.project:hover {
+	transform: translateY(-5px);
+	border-color: rgba(213, 35, 73, 0.25);
+	box-shadow: var(--shadow-lg);
+}
+
+.project .thumb {
+	position: relative;
+	display: block;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.85em;
+	min-height: 7em;
+	padding: 1.05em 1.15em;
+	overflow: hidden;
+	border-bottom: solid 1px var(--line);
+	background: linear-gradient(150deg, #f6f4f4 0%, #eceaea 100%);
+}
+
+/* Faint dot grid, same texture language as the hero. */
+.project .thumb:before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background-image: radial-gradient(rgba(37, 33, 34, 0.1) 1px, transparent 1px);
+	background-size: 15px 15px;
+}
+
+.project .thumb .watermark {
+	position: absolute;
+	right: -0.12em;
+	bottom: -0.3em;
+	color: rgba(37, 33, 34, 0.07);
+	pointer-events: none;
+	transition: transform .4s ease, color .4s ease;
+}
+
+.project .thumb .watermark:before {
+	font-size: 6.2em;
+	line-height: 1;
+}
+
+.project:hover .thumb .watermark {
+	transform: scale(1.06) rotate(-3deg);
+	color: rgba(37, 33, 34, 0.11);
+}
+
+.project .thumb .kicker {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	color: var(--ink);
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+}
+
+.project .thumb .glyph {
+	color: var(--crimson);
+	transition: transform .3s ease;
+}
+
+.project .thumb .glyph:before {
+	font-size: 1.85em;
+	line-height: 1;
+}
+
+.project:hover .thumb .glyph {
+	transform: scale(1.12);
+}
+
+/* Stack chips, tuned for a dark ground. */
+.project .thumb ul.stack {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 0.4em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.project .thumb ul.stack li {
+	padding: 0.2em 0.7em;
+	margin: 0;
+	border-radius: 100px;
+	border: solid 1px var(--line);
+	background: #ffffff;
+	color: var(--grey);
+	font-size: 0.74em;
+	line-height: 1.75;
+	white-space: nowrap;
+}
+
+
+
+.project .body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 1.6em 1.7em 1.7em 1.7em;
+}
+
+.project h3 {
+	margin: 0 0 0.55em 0;
+	font-size: 1.2em;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+
+.project p {
+	flex: 1;
+	margin: 0 0 1.4em 0;
+	color: var(--text);
+	font-size: 0.92em;
+	line-height: 1.7;
+}
+
+.project .repo-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55em;
+	align-self: flex-start;
+	padding: 0.55em 1.2em;
+	border-radius: 100px;
+	background: var(--surface-alt);
+	border: solid 1px var(--line);
+	color: var(--ink) !important;
+	font-size: 0.88em;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.project .repo-link:before {
+	font-size: 1.15em;
+}
+
+.project .repo-link:hover {
+	background: var(--crimson);
+	border-color: var(--crimson);
+	color: #fff !important;
+}
+
+/* Cards with no public repo yet read as informational, not clickable. */
+.project .repo-link.disabled {
+	background: transparent;
+	border-style: dashed;
+	color: var(--grey) !important;
+	cursor: default;
+	pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Contact / footer
+   ------------------------------------------------------------------ */
+
+#footer {
+	padding: 3.5em 0 1.5em 0;
+}
+
+#footer:before {
+	display: none;
+}
+
+#footer header {
+	margin: 0 0 1.75em 0;
+	text-align: center;
+}
+
+#footer header h2 {
+	font-size: 2em;
+	letter-spacing: -0.02em;
+}
+
+#footer header p {
+	margin: 0.75em auto 0 auto;
+	max-width: 34em;
+	color: #9d9a9a;
+}
+
+.contact-strip {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.85em;
+	margin: 0 0 2em 0;
+	padding: 0;
+	list-style: none;
+}
+
+.contact-strip li {
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.contact-strip a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65em;
+	padding: 0.75em 1.5em;
+	border: solid 1px rgba(255, 255, 255, 0.14);
+	border-radius: 100px;
+	background: rgba(255, 255, 255, 0.05);
+	color: #e8e6e6 !important;
+	font-size: 0.95em;
+	text-decoration: none;
+	transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.contact-strip a:before {
+	color: var(--crimson);
+	font-size: 1.2em;
+}
+
+.contact-strip a:hover {
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(213, 35, 73, 0.5);
+	transform: translateY(-2px);
+}
+
+.contact-strip a.primary {
+	background: var(--crimson);
+	border-color: var(--crimson);
+	color: #fff !important;
+}
+
+.contact-strip a.primary:before {
+	color: #fff;
+}
+
+.contact-strip a.primary:hover {
+	background: var(--crimson-dark);
+	border-color: var(--crimson-dark);
+}
+
+#copyright {
+	margin: 0;
+	padding-top: 1.75em;
+	text-align: center;
+	border-top: solid 1px rgba(255, 255, 255, 0.07);
+}
+
+#copyright ul.links {
+	background: none;
+	padding: 0;
+	font-size: 0.85em;
+	color: #7d7a7a;
+}
+
+#copyright ul.links li {
+	border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ------------------------------------------------------------------
+   Back to top
+   ------------------------------------------------------------------ */
+
+#to-top {
+	position: fixed;
+	right: 1.5em;
+	bottom: 1.5em;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.9em;
+	height: 2.9em;
+	border-radius: 50%;
+	background: var(--crimson);
+	color: #fff;
+	text-decoration: none;
+	box-shadow: 0 6px 18px rgba(213, 35, 73, 0.35);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(8px);
+	transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background-color .2s ease;
+}
+
+#to-top.visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+#to-top:hover {
+	background: var(--crimson-dark);
+}
+
+#to-top:before {
+	font-size: 1.1em;
+}
+
+/* ------------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------------ */
+
+@media screen and (max-width: 980px) {
+
+	#banner {
+		padding: 5em 0;
+	}
+
+	#banner header h2 {
+		font-size: 2.25em;
+	}
+
+	#intro {
+		padding: 3em 0;
+	}
+
+	/* The template turns intro columns into hairline-divided rows;
+	   these are self-contained cards now, so undo that. */
+	#intro section.service {
+		border-top: 0;
+		padding: 2.25em 1.5em;
+		margin: 0 0 1.5em 0;
+	}
+
+	#main {
+		padding: 3em 0;
+	}
+
+	header.major h2 {
+		font-size: 1.8em;
+	}
+
+	.projects {
+		gap: 1.5em;
+	}
+
+	/* main.css stretches every .box footer button full width. */
+	.project .repo-link {
+		width: auto;
+	}
+}
+
+@media screen and (max-width: 736px) {
+
+	#banner {
+		padding: 5em 0;
+		margin: 0;
+	}
+
+	#banner header {
+		padding: 0 1em;
+	}
+
+	#banner header h2 {
+		font-size: 1.8em;
+		line-height: 1.3;
+	}
+
+	#banner header p {
+		font-size: 1.05em;
+	}
+
+	#banner header ul.actions li {
+		display: block;
+		margin: 0.75em 0 0 0;
+	}
+
+	#banner header ul.actions li:first-child {
+		margin-top: 0;
+	}
+
+	#banner .button {
+		justify-content: center;
+		width: 100%;
+	}
+
+	#education {
+		padding: 3em 0;
+	}
+
+	.timeline {
+		padding-left: 2.75em;
+	}
+
+	.timeline > li:not(:last-child):after {
+		left: -1.84em;
+		top: 3em;
+	}
+
+	.timeline > li:before {
+		left: -2.75em;
+		width: 1.9em;
+		height: 1.9em;
+		font-size: 0.85em;
+	}
+
+	.timeline .entry {
+		padding: 1.15em 1.25em;
+	}
+
+	.tab-bar {
+		width: 100%;
+		border-radius: var(--radius-lg);
+	}
+
+	.tab-bar li {
+		flex: 1;
+	}
+
+	.tab-btn {
+		justify-content: center;
+		width: 100%;
+		padding: 0.6em 0.75em;
+		font-size: 0.85em;
+	}
+
+	.projects {
+		grid-template-columns: 1fr;
+	}
+
+	.project .body {
+		padding: 1.35em 1.35em 1.5em 1.35em;
+	}
+
+	#footer {
+		padding: 3.5em 0 1.5em 0;
+	}
+
+	.contact-strip a {
+		width: 100%;
+		justify-content: center;
+	}
+
+	#to-top {
+		right: 1em;
+		bottom: 1em;
+	}
+}
